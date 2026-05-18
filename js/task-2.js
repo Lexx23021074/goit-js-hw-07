@@ -24,3 +24,19 @@ const images = [
     alt: "Lighthouse Coast Sea",
   }
 ];
+// Находимо список ul.gallery в DOM
+const galleryList = document.querySelector(".gallery");
+
+// Створюємо розмітку для всіх елементів галереї за допомогою шаблонних рядків
+const galleryMarkup = images
+  .map(
+    ({ url, alt }) => `
+    <li class="gallery-item">
+      <img class="gallery-img" src="${url}" alt="${alt}">
+    </li>
+  `
+  )
+  .join(""); // Об'єднуємо масив рядків в один великий рядок
+
+// Додаємо всю розмітку в DOM за одну операцію
+galleryList.insertAdjacentHTML("beforeend", galleryMarkup);
